@@ -285,7 +285,7 @@ private def injectMissingVariables (rawCode : String) (info : ConstantInfo) : Me
     String.ofList (chars.extract 0 lastColonLevelZero.toNat).toList
   else rawCode
 
-  let maxExplicitArgs : Option Nat := match info.value? with
+  let maxExplicitArgs : Option Nat := match constantBodyValue? info with
     | some v =>
       let rec countLambdas (e : Expr) : Nat :=
         match e with | .lam _ _ b _ => 1 + countLambdas b | _ => 0
@@ -547,7 +547,7 @@ def computeUsesAndDeps (rootModule : Name) (env : Environment) :
       let mut rawConsts : NameSet := {}
       rawConsts := info.type.foldConsts rawConsts (fun c acc => acc.insert c)
 
-      if let some val := info.value? then
+      if let some val := constantBodyValue? info then
         let mut valConsts : NameSet := {}
         valConsts := val.foldConsts valConsts (fun c acc => acc.insert c)
         for c in valConsts.toList do
@@ -555,7 +555,7 @@ def computeUsesAndDeps (rootModule : Name) (env : Environment) :
             if (isAuto c || c.isInternal) && c.getPrefix == declName then
               if let some auxInfo := env.find? c then
                 rawConsts := auxInfo.type.foldConsts rawConsts (fun ac acc => acc.insert ac)
-                if let some auxVal := auxInfo.value? then
+                if let some auxVal := constantBodyValue? auxInfo then
                   rawConsts := auxVal.foldConsts rawConsts (fun ac acc => acc.insert ac)
             else
               rawConsts := rawConsts.insert c
@@ -598,29 +598,40 @@ def matchesFilterToken (env : Environment) (usesMap : NameMap Nat) (eqProofDecls
 /-- Evaluates all active filter tokens on a declaration according to `ctx.globMode` (`any` vs `all`). -/
 def matchesAllFilterTokens (env : Environment) (usesMap : NameMap Nat) (eqProofDecls : NameSet)
     (ctx : CliContext) (declName : Name) (modNameStr : String) : Bool :=
-  let tokens := if ctx.filterTokens.isEmpty then ["all"] else ctx.filterTokens
-  if ctx.globMode == "all" then
-    tokens.all (fun tok => matchesFilterToken env usesMap eqProofDecls tok declName modNameStr)
+  if ctx.filterTokens.isEmpty && ctx.selectionGroups.isEmpty then
+    true
+  else if ctx.globMode == "all" then
+    let toksOk := ctx.filterTokens.all (fun tok =>
+      matchesFilterToken env usesMap eqProofDecls tok declName modNameStr)
+    let grpsOk := ctx.selectionGroups.all (fun grp =>
+      grp.any (fun tok => matchesFilterToken env usesMap eqProofDecls tok declName modNameStr))
+    toksOk && grpsOk
   else
-    tokens.any (fun tok => matchesFilterToken env usesMap eqProofDecls tok declName modNameStr)
+    let toksAny := ctx.filterTokens.any (fun tok =>
+      matchesFilterToken env usesMap eqProofDecls tok declName modNameStr)
+    let grpsAny := ctx.selectionGroups.any (fun grp =>
+      grp.any (fun tok => matchesFilterToken env usesMap eqProofDecls tok declName modNameStr))
+    toksAny || grpsAny
 
 def isMagicFilterToken (s : String) : Bool :=
   s == "all" || s == "*" || s == "" || s == "litlib_track" ||
   s == "leaf" || s == "leaves" || s == "theorem" || s == "theorems" ||
   s == "reference" || s == "references"
 
-def gatherRoots (rootModule : Name) (globalData : GlobalData) (ctx : CliContext) : CoreM NameSet := do
+def gatherRoots (rootModule : Name) (globalData : GlobalData) (rawCtx : CliContext) : CoreM NameSet := do
+  let ctx ← (hydrateCliContext rawCtx : IO CliContext)
   let env ← getEnv
   let mut roots : NameSet := {}
 
   let isLocal (declName : Name) : Bool := isLocalToRoot rootModule env declName
 
   let useTokenPredicates :=
-    !ctx.filterTokens.isEmpty &&
+    (!ctx.filterTokens.isEmpty || !ctx.selectionGroups.isEmpty) &&
     (ctx.globMode == "all" ||
      ctx.leafOnly ||
      ctx.filterTokens.any (fun t => t == "leaf" || t == "leaves") ||
-     (ctx.filterTokens.contains "litlib_track" && ctx.filterTokens.length > 1))
+     (ctx.filterTokens.contains "litlib_track" &&
+      (ctx.filterTokens.length + ctx.selectionGroups.length) > 1))
 
   if useTokenPredicates then
     let (usesMap, _) ← computeUsesAndDeps rootModule env
@@ -640,14 +651,16 @@ def gatherRoots (rootModule : Name) (globalData : GlobalData) (ctx : CliContext)
 
   for paper in globalData.papers do
     for eq in paper.equations do
-      if isLocal eq.declName then
-        let modNameStr := match env.getModuleIdxFor? eq.declName with
-          | some idx => env.header.moduleNames[idx.toNat]!.toString
-          | none => rootModule.toString
+      let modNameStr := match env.getModuleIdxFor? eq.declName with
+        | some idx => env.header.moduleNames[idx.toNat]!.toString
+        | none => rootModule.toString
+      let allowExplicitLitlib :=
+        ctx.explicitFilters && !matchesAnyGlob ctx.referenceGlobs "all" && modNameStr.startsWith "Litlib"
+      if isLocal eq.declName || allowExplicitLitlib then
         if matchesAnyGlob ctx.referenceGlobs eq.declName.toString || matchesAnyGlob ctx.referenceGlobs modNameStr then
           roots := roots.insert eq.declName
           for prf in eq.proofs do
-            if isLocal prf.declName then
+            if isLocal prf.declName || allowExplicitLitlib then
               roots := roots.insert prf.declName
 
   for thm in globalData.theorems do
@@ -678,7 +691,8 @@ def gatherRoots (rootModule : Name) (globalData : GlobalData) (ctx : CliContext)
   return roots
 
 def formatCodeSummaryInternal (rootModule : Name) (env : Environment) (globalData : GlobalData)
-    (ctx : CliContext) (emitWarnings : Bool) : IO String := do
+    (rawCtx : CliContext) (emitWarnings : Bool) : IO String := do
+  let ctx ← hydrateCliContext rawCtx
   let isLatex := ctx.latexDir.isSome
   let outStrRef ← IO.mkRef (if isLatex then "\\printleanrefs\n\\vspace{2em}\n\\begin{minted}{lean}\n" else "")
 
@@ -785,7 +799,8 @@ def formatCodeSummary (rootModule : Name) (env : Environment) (globalData : Glob
     (ctx : CliContext) : IO String :=
   formatCodeSummaryInternal rootModule env globalData ctx false
 
-def runCodeSummary (rootModule : Name) (env : Environment) (globalData : GlobalData) (ctx : CliContext) : IO UInt32 := do
+def runCodeSummary (rootModule : Name) (env : Environment) (globalData : GlobalData) (rawCtx : CliContext) : IO UInt32 := do
+  let ctx ← hydrateCliContext rawCtx
   let isLatex := ctx.latexDir.isSome
   let finalOutStr ← formatCodeSummaryInternal rootModule env globalData ctx true
 
@@ -801,9 +816,16 @@ def runCodeSummary (rootModule : Name) (env : Environment) (globalData : GlobalD
       let bibStr ← generateBibtexString globalData existingKeys
       IO.FS.writeFile (dir / "litlib-references.bib") bibStr
 
+      if let some outP := ctx.outPath then
+        let plainOutStr ← formatCodeSummaryInternal rootModule env globalData { ctx with latexDir := none } false
+        writeOutputFile outP plainOutStr
+
       IO.println s!"LaTeX artifacts generated in {dir}"
   else
-    IO.print finalOutStr
+    if let some outP := ctx.outPath then
+      writeOutputFile outP finalOutStr
+    else
+      IO.print finalOutStr
 
   return 0
 

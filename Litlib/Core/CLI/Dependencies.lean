@@ -67,9 +67,12 @@ def getDeclKind (env : Environment) (n : Name) : String :=
   | some (ConstantInfo.ctorInfo _) => "constructor"
   | _ => "declaration"
 
-def buildDependencyGraph (rootModule : Name) (env : Environment) (ctx : CliContext) :
+def buildDependencyGraph (rootModule : Name) (env : Environment) (rawCtx : CliContext) :
     CoreM DependencyGraph := do
+  let ctx ← (hydrateCliContext rawCtx : IO CliContext)
   let mut edges : Array DepEdge := #[]
+  let mut visited : NameSet := {}
+  let mut queue : Array Name := #[]
   let mut targetNames : Array Name := #[]
 
   for (declName, _) in env.constants.toList do
@@ -90,16 +93,21 @@ def buildDependencyGraph (rootModule : Name) (env : Environment) (ctx : CliConte
                 matchesAnyGlob ctx.theoremGlobs declName.toString ||
                 matchesAnyGlob ctx.theoremGlobs modNameStr
 
-            if isMatch then
-              targetNames := targetNames.push declName
+            if isMatch && !visited.contains declName then
+              visited := visited.insert declName
+              queue := queue.push declName
 
-  for declName in targetNames do
+  let mut qIdx := 0
+  while qIdx < queue.size do
+    let declName := queue[qIdx]!
+    qIdx := qIdx + 1
+    targetNames := targetNames.push declName
     if let some info := env.find? declName then
       let mut sigConsts : NameSet := {}
       sigConsts := info.type.foldConsts sigConsts (fun c acc => acc.insert c)
 
       let mut valConsts : NameSet := {}
-      if let some val := info.value? then
+      if let some val := constantBodyValue? info then
         valConsts := val.foldConsts valConsts (fun c acc => acc.insert c)
 
       let mut expandedValConsts : NameSet := {}
@@ -107,7 +115,7 @@ def buildDependencyGraph (rootModule : Name) (env : Environment) (ctx : CliConte
         if c != declName then
           if isCompilerJunk c && c.getPrefix == declName then
             if let some auxInfo := env.find? c then
-              if let some auxVal := auxInfo.value? then
+              if let some auxVal := constantBodyValue? auxInfo then
                 expandedValConsts := auxVal.foldConsts expandedValConsts (fun ac acc =>
                   acc.insert ac)
           else
@@ -122,6 +130,9 @@ def buildDependencyGraph (rootModule : Name) (env : Environment) (ctx : CliConte
           if !declDeps.contains target then
             declDeps := declDeps.insert target
             edges := edges.push { source := declName, target := target, isSignatureDep := true }
+            if !visited.contains target then
+              visited := visited.insert target
+              queue := queue.push target
 
       for c in expandedValConsts.toList do
         let target ← collapseToParent env c
@@ -130,6 +141,9 @@ def buildDependencyGraph (rootModule : Name) (env : Environment) (ctx : CliConte
           if !declDeps.contains target then
             declDeps := declDeps.insert target
             edges := edges.push { source := declName, target := target, isSignatureDep := false }
+            if !visited.contains target then
+              visited := visited.insert target
+              queue := queue.push target
 
   let mut finalNodes : Array DepNode := #[]
   for declName in targetNames do
@@ -205,15 +219,21 @@ def graphToJson (g : DependencyGraph) : String := Id.run do
   return s
 
 def runDependencies (rootModule : Name) (env : Environment) (_globalData : GlobalData)
-    (ctx : CliContext) : IO UInt32 := do
+    (rawCtx : CliContext) : IO UInt32 := do
+  let ctx ← hydrateCliContext rawCtx
   let ctxCore : Core.Context := { fileName := "<litlib>", fileMap := default }
   let state : Core.State := { env := env }
   let (graph, _) ← (buildDependencyGraph rootModule env ctx).toIO ctxCore state
 
-  let format := ctx.dependenciesFormat
+  let effOut := match ctx.outPath with
+    | some p => some p
+    | none => ctx.dependenciesOut
+  let format := match ctx.outPath with
+    | some p => if p.endsWith ".json" then "json" else "dot"
+    | none => ctx.dependenciesFormat
   let outputContent := if format == "json" then graphToJson graph else graphToDot graph
 
-  match ctx.dependenciesOut with
+  match effOut with
   | some "-" =>
     IO.print outputContent
     return 0

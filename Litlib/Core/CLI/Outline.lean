@@ -217,7 +217,8 @@ def formatOutlineDecl (env : Environment) (usesMap : NameMap Nat) (eqProofDecls 
 
 /-- Formats the complete 1-line outline for all declarations matching `ctx`. -/
 def formatOutline (rootModule : Name) (env : Environment) (_globalData : GlobalData)
-    (ctx : CliContext) : IO String := do
+    (rawCtx : CliContext) : IO String := do
+  let ctx ← hydrateCliContext rawCtx
   let ctxCore : Core.Context := { fileName := "<litlib>", fileMap := default }
   let state : Core.State := { env := env }
 
@@ -267,9 +268,13 @@ def formatOutline (rootModule : Name) (env : Environment) (_globalData : GlobalD
   return String.intercalate "\n" outLines.toList
 
 def runOutline (rootModule : Name) (env : Environment) (globalData : GlobalData)
-    (ctx : CliContext) : IO UInt32 := do
+    (rawCtx : CliContext) : IO UInt32 := do
+  let ctx ← hydrateCliContext rawCtx
   let out ← formatOutline rootModule env globalData ctx
-  IO.print out
+  if let some outP := ctx.outPath then
+    writeOutputFile outP out
+  else
+    IO.print out
   return 0
 
 end Litlib.Core.CLI

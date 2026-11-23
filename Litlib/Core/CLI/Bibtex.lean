@@ -63,9 +63,13 @@ def generateBibtexString (globalData : GlobalData) (existingKeys : Array String)
 
   return out
 
-def runBibtex (globalData : GlobalData) : IO UInt32 := do
+def runBibtex (globalData : GlobalData) (rawCtx : CliContext := {}) : IO UInt32 := do
+  let ctx ← hydrateCliContext rawCtx
   let str ← generateBibtexString globalData #[]
-  IO.print str
+  if let some outP := ctx.outPath then
+    writeOutputFile outP str
+  else
+    IO.print str
   return 0
 
 end Litlib.Core.CLI

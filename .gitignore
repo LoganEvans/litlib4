@@ -9,4 +9,5 @@ untracked/
 quarantine/
 .github/
 .lake/
+.elan
 .elan/

@@ -14,29 +14,59 @@ open Lean
 
 namespace Litlib.Core.CLI
 
-def sanitizePathToModule (val : String) : String :=
-  let cleanVal := val.replace "'" "" |>.replace "\"" ""
-  let cleanVal := cleanVal.replace "\\" "/"
-  let cleanVal := if cleanVal.endsWith ".lean" then (cleanVal.dropEnd 5).toString else cleanVal
-  cleanVal.replace "/" "."
+def isExplicitSelectionToken (raw : String) : Bool :=
+  let clean := raw.trimAscii.toString.replace "'" "" |>.replace "\"" ""
+  clean.startsWith "@" || clean.endsWith ".txt" || clean.endsWith ".leanrefs"
+
+private def splitSelectionAndGlobs (rawVal : String) :
+    List String × List String × List (String × String) := Id.run do
+  let mut selSpecs : List String := []
+  let mut globs : List String := []
+  let mut folderCands : List (String × String) := []
+  for piece in rawVal.splitOn "," do
+    let trimmed := piece.trimAscii.toString
+    if !trimmed.isEmpty then
+      if isExplicitSelectionToken trimmed then
+        selSpecs := selSpecs ++ [trimmed]
+      else
+        let san := sanitizePathToModule trimmed
+        if !san.isEmpty then
+          globs := globs ++ [san]
+          if !isMagicFilterToken san && !trimmed.endsWith ".lean" then
+            folderCands := folderCands ++ [(san, trimmed)]
+  return (selSpecs, globs, folderCands)
 
 private def applyFilterTokens (ctx : CliContext) (rawVal : String) : CliContext := Id.run do
-  let tokens := rawVal.splitOn "," |>.map (fun s => sanitizePathToModule s.trimAscii.toString) |>.filter (· != "")
-  let mut c := { ctx with filterTokens := ctx.filterTokens ++ tokens }
+  let (selSpecs, tokens, folderCands) := splitSelectionAndGlobs rawVal
+  let mut c := {
+    ctx with
+    fromFiles := ctx.fromFiles ++ selSpecs
+    rawFolderCandidates := ctx.rawFolderCandidates ++ folderCands
+    filterTokens := ctx.filterTokens ++ tokens
+  }
+  if !selSpecs.isEmpty && tokens.isEmpty then
+    return { c with explicitFilters := true }
+
   if tokens.isEmpty || tokens == ["all"] || tokens == ["*"] then
     c := { c with targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
   else if tokens == ["litlib_track"] then
-    c := { c with litlibTheoremsOnly := true, targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
+    if selSpecs.isEmpty then
+      c := { c with litlibTheoremsOnly := true, targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
+    else
+      c := { c with explicitFilters := true }
   else if tokens == ["leaf"] || tokens == ["leaves"] then
-    c := { c with leafOnly := true, targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
+    if selSpecs.isEmpty then
+      c := { c with leafOnly := true, targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
+    else
+      c := { c with leafOnly := true, explicitFilters := true }
   else if tokens == ["theorem"] || tokens == ["theorems"] then
-    c := { c with targetTheorems := true, theoremGlobs := ["all"], targetReferences := false, explicitFilters := true }
+    c := { c with targetTheorems := true, theoremGlobs := if selSpecs.isEmpty then ["all"] else c.theoremGlobs, targetReferences := false, explicitFilters := true }
   else if tokens == ["reference"] || tokens == ["references"] then
-    c := { c with targetTheorems := false, targetReferences := true, referenceGlobs := ["all"], explicitFilters := true }
+    c := { c with targetTheorems := false, targetReferences := true, referenceGlobs := if selSpecs.isEmpty then ["all"] else c.referenceGlobs, explicitFilters := true }
   else
     let hasLeaf := tokens.any (fun t => t == "leaf" || t == "leaves")
     let nonMagic := tokens.filter (fun t => !isMagicFilterToken t)
-    let effGlobs := if nonMagic.isEmpty then ["all"] else tokens
+    let effGlobs := if nonMagic.isEmpty && selSpecs.isEmpty then ["all"] else nonMagic
     c := {
       c with
       leafOnly := c.leafOnly || hasLeaf
@@ -44,7 +74,7 @@ private def applyFilterTokens (ctx : CliContext) (rawVal : String) : CliContext 
       theoremGlobs := c.theoremGlobs ++ effGlobs
       targetReferences := true
       referenceGlobs := c.referenceGlobs ++ effGlobs
-      explicitFilters := !nonMagic.isEmpty
+      explicitFilters := c.explicitFilters || !nonMagic.isEmpty || !selSpecs.isEmpty
     }
   return c
 
@@ -66,8 +96,19 @@ def parseArgs (args : List String) : CliContext := Id.run do
       ctx := { ctx with action := explicitAction.getD "dashboard" }
     else if arg.startsWith "--dashboard=" then
       explicitAction := setPrimaryAction explicitAction "dashboard"
-      let globs := (arg.drop 12).toString.splitOn "," |>.map (fun s => sanitizePathToModule s.trimAscii.toString)
-      ctx := { ctx with action := explicitAction.getD "dashboard", targetTheorems := true, theoremGlobs := ctx.theoremGlobs ++ globs, targetReferences := true, referenceGlobs := ctx.referenceGlobs ++ globs, filterTokens := ctx.filterTokens ++ globs, explicitFilters := true }
+      let (selSpecs, globs, folderCands) := splitSelectionAndGlobs (arg.drop 12).toString
+      ctx := {
+        ctx with
+        action := explicitAction.getD "dashboard"
+        fromFiles := ctx.fromFiles ++ selSpecs
+        rawFolderCandidates := ctx.rawFolderCandidates ++ folderCands
+        targetTheorems := ctx.targetTheorems || !globs.isEmpty
+        theoremGlobs := ctx.theoremGlobs ++ globs
+        targetReferences := ctx.targetReferences || !globs.isEmpty
+        referenceGlobs := ctx.referenceGlobs ++ globs
+        filterTokens := ctx.filterTokens ++ globs
+        explicitFilters := true
+      }
     else if arg.startsWith "--latex=" then
       explicitAction := setPrimaryAction explicitAction "code-summary"
       let dir := (arg.drop 8).toString
@@ -88,7 +129,7 @@ def parseArgs (args : List String) : CliContext := Id.run do
       ctx := applyFilterTokens ctx (arg.drop 10).toString
     else if arg == "--outline" then
       explicitAction := setPrimaryAction explicitAction "outline"
-      ctx := { ctx with action := explicitAction.getD "outline", targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"], filterTokens := ["all"] }
+      ctx := { ctx with action := explicitAction.getD "outline" }
     else if arg.startsWith "--lint=" then
       explicitAction := setPrimaryAction explicitAction "lint"
       let lintNames := (arg.drop 7).toString.splitOn "," |>.map (fun s => s.trimAscii.toString) |>.filter (· != "")
@@ -108,18 +149,62 @@ def parseArgs (args : List String) : CliContext := Id.run do
       ctx := { ctx with action := explicitAction.getD "bibtex" }
     else if arg.startsWith "--bibtex=" then
       explicitAction := setPrimaryAction explicitAction "bibtex"
-      let globs := (arg.drop 9).toString.splitOn "," |>.map (fun s => sanitizePathToModule s.trimAscii.toString)
-      ctx := { ctx with action := explicitAction.getD "bibtex", targetReferences := true, referenceGlobs := ctx.referenceGlobs ++ globs, explicitFilters := true }
+      let (selSpecs, globs, folderCands) := splitSelectionAndGlobs (arg.drop 9).toString
+      ctx := {
+        ctx with
+        action := explicitAction.getD "bibtex"
+        fromFiles := ctx.fromFiles ++ selSpecs
+        rawFolderCandidates := ctx.rawFolderCandidates ++ folderCands
+        targetReferences := ctx.targetReferences || !globs.isEmpty
+        referenceGlobs := ctx.referenceGlobs ++ globs
+        explicitFilters := true
+      }
     else if arg.startsWith "--theorem=" then
-      let globs := (arg.drop 10).toString.splitOn "," |>.map (fun s => sanitizePathToModule s.trimAscii.toString)
-      ctx := { ctx with targetTheorems := true, theoremGlobs := ctx.theoremGlobs ++ globs, filterTokens := ctx.filterTokens ++ globs, explicitFilters := true }
+      let (selSpecs, globs, folderCands) := splitSelectionAndGlobs (arg.drop 10).toString
+      ctx := {
+        ctx with
+        fromFiles := ctx.fromFiles ++ selSpecs
+        rawFolderCandidates := ctx.rawFolderCandidates ++ folderCands
+        targetTheorems := ctx.targetTheorems || !globs.isEmpty
+        theoremGlobs := ctx.theoremGlobs ++ globs
+        filterTokens := ctx.filterTokens ++ globs
+        explicitFilters := true
+      }
     else if arg == "--theorem" then
       ctx := { ctx with targetTheorems := true, theoremGlobs := ctx.theoremGlobs ++ ["all"], explicitFilters := true }
     else if arg.startsWith "--reference=" then
-      let globs := (arg.drop 12).toString.splitOn "," |>.map (fun s => sanitizePathToModule s.trimAscii.toString)
-      ctx := { ctx with targetReferences := true, referenceGlobs := ctx.referenceGlobs ++ globs, explicitFilters := true }
+      let (selSpecs, globs, folderCands) := splitSelectionAndGlobs (arg.drop 12).toString
+      ctx := {
+        ctx with
+        fromFiles := ctx.fromFiles ++ selSpecs
+        rawFolderCandidates := ctx.rawFolderCandidates ++ folderCands
+        targetReferences := ctx.targetReferences || !globs.isEmpty
+        referenceGlobs := ctx.referenceGlobs ++ globs
+        explicitFilters := true
+      }
     else if arg == "--reference" then
       ctx := { ctx with targetReferences := true, referenceGlobs := ctx.referenceGlobs ++ ["all"], explicitFilters := true }
+    else if arg.startsWith "--from-file=" || arg.startsWith "--theorems-file=" then
+      let rawFiles := if arg.startsWith "--from-file=" then (arg.drop 12).toString else (arg.drop 16).toString
+      let specs := rawFiles.splitOn "," |>.map (fun s => s.trimAscii.toString) |>.filter (· != "")
+      if specs.isEmpty then
+        explicitAction := some "error"
+        ctx := { ctx with action := "error" }
+      else
+        ctx := { ctx with fromFiles := ctx.fromFiles ++ specs, explicitFilters := true }
+    else if arg == "--from-file" || arg == "--theorems-file" then
+      explicitAction := some "error"
+      ctx := { ctx with action := "error" }
+    else if arg.startsWith "--out=" then
+      let outP := (arg.drop 6).trimAscii.toString
+      if outP.isEmpty then
+        explicitAction := some "error"
+        ctx := { ctx with action := "error" }
+      else
+        ctx := { ctx with outPath := some outP }
+    else if arg == "--out" then
+      explicitAction := some "error"
+      ctx := { ctx with action := "error" }
     else if arg == "--all" then
       ctx := { ctx with targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"], explicitFilters := true }
     else if arg == "--dependencies" then
@@ -139,19 +224,7 @@ def parseArgs (args : List String) : CliContext := Id.run do
   if explicitAction == some "error" then
     return { ctx with action := "error" }
 
-  if ctx.action == "code-summary" && !ctx.targetTheorems && !ctx.targetReferences then
-    if ctx.latexDir.isSome || ctx.litlibTheoremsOnly then
-      ctx := { ctx with litlibTheoremsOnly := true, targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
-    else
-      ctx := { ctx with targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
-
-  if !ctx.targetTheorems && !ctx.targetReferences then
-    if ctx.action == "bibtex" then
-      ctx := { ctx with targetReferences := true, referenceGlobs := ["all"] }
-    else if ctx.action == "dashboard" || ctx.action == "dependencies" || ctx.action == "outline" || ctx.action == "lint" then
-      ctx := { ctx with targetTheorems := true, theoremGlobs := ["all"], targetReferences := true, referenceGlobs := ["all"] }
-
-  return ctx
+  return applyDefaultContextFallbacks ctx
 
 def nameToFilePath : Name → System.FilePath
   | .anonymous => System.FilePath.mk "."
@@ -199,49 +272,24 @@ def discoverModules (rootModule : Name) : IO (Array Name) := do
 
   if allMods.isEmpty then return #[rootModule] else return allMods
 
-def parseLeanRefs (path : System.FilePath) : IO (List String) := do
-  let mut refs : List String := []
-  if ← path.pathExists then
-    try
-      let lines ← IO.FS.lines path
-      for line in lines do
-        let cleanLine := if line.contains "\\detokenize{" then
-          let parts := line.splitOn "\\detokenize{"
-          if parts.length > 1 then
-            let subparts := parts[1]!.splitOn "}"
-            subparts[0]!
-          else line
-        else line
-        let trimmed := cleanLine.trimAscii.toString
-        if !trimmed.isEmpty && !trimmed.startsWith "\\" && !trimmed.startsWith "%" then
-          refs := refs ++ [trimmed]
-    catch _ => pure ()
-  return refs
+def parseLeanRefs (path : System.FilePath) : IO (List String) :=
+  parseSelectionFile path
 
 def runCli (rootModule : Name) (args : List String) : IO UInt32 := do
   let mut ctx := parseArgs args
 
   if ctx.action == "help" then
     return ← printHelp
+  if ctx.action == "error" then
+    IO.println "Error: Invalid argument passed to CLI."
+    return 1
 
-  if let some dirStr := ctx.latexDir then
-    let dir := System.FilePath.mk dirStr
-    if ← dir.isDir then
-      try
-        let mut aggregateRefs : List String := []
-        for entry in ← dir.readDir do
-          if entry.path.extension == some "leanrefs" then
-            let refs ← parseLeanRefs entry.path
-            if !refs.isEmpty then
-              aggregateRefs := aggregateRefs ++ refs
-
-        if !aggregateRefs.isEmpty then
-          ctx := { ctx with
-            targetTheorems := true, theoremGlobs := aggregateRefs,
-            targetReferences := true, referenceGlobs := aggregateRefs,
-            litlibTheoremsOnly := false, explicitFilters := true
-          }
-      catch _ => pure ()
+  match ← hydrateCliContextWithErrors ctx with
+  | .error err =>
+    IO.println s!"Error: {err}"
+    return 1
+  | .ok hydrated =>
+    ctx := hydrated
 
   Lean.initSearchPath (← Lean.findSysroot)
   let mut sp ← Lean.searchPathRef.get
@@ -287,7 +335,7 @@ def runCli (rootModule : Name) (args : List String) : IO UInt32 := do
   else if ctx.action == "lint" then
     return ← runLint rootModule env globalData ctx
   else if ctx.action == "bibtex" then
-    return ← runBibtex globalData
+    return ← runBibtex globalData ctx
   else if ctx.action == "dependencies" then
     return ← runDependencies rootModule env globalData ctx
   else if ctx.action == "error" then

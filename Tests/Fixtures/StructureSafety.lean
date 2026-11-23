@@ -4,6 +4,8 @@ import Litlib.Core
 
 namespace Tests.Fixtures.StructureSafety
 
+abbrev Real := Int
+
 /-- S1 & S2: Multi-field structure with docstrings and internal projections -/
 structure GeometricSpace where
   /-- Spatial coordinate dimension -/

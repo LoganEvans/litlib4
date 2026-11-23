@@ -7,28 +7,31 @@ open Lean
 
 namespace Litlib.Core.CLI
 
-def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContext) : IO UInt32 := do
-  IO.println "\n===================================================================="
-  IO.println s!"                        {rootModule.toString.toUpper} DASHBOARD"
-  IO.println "===================================================================="
+def formatDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContext) : String := Id.run do
+  let mut lines : Array String := #[]
+  let pushLine (l : String) : Array String → Array String := fun arr => arr.push l
+
+  lines := pushLine "\n====================================================================" lines
+  lines := pushLine s!"                        {rootModule.toString.toUpper} DASHBOARD" lines
+  lines := pushLine "====================================================================" lines
 
   if globalData.papers.isEmpty && globalData.theorems.isEmpty then
-    IO.println "\n  [No tracked papers, theorems, or definitions found matching the filter.]\n"
-    return 0
+    lines := pushLine "\n  [No tracked papers, theorems, or definitions found matching the filter.]\n" lines
+    return String.intercalate "\n" lines.toList ++ "\n"
 
   if !globalData.papers.isEmpty then
-    IO.println "\n[LITERATURE AND EQUATIONS]"
+    lines := pushLine "\n[LITERATURE AND EQUATIONS]" lines
     for paper in globalData.papers do
       let authDisplay := if paper.data.authors.isEmpty then "Unknown" else paper.data.authors.head!
-      IO.println s!"\n📖 {paper.paperId.toString} - {paper.data.title}"
-      IO.println s!"   ├─ Authors: {authDisplay} et al. ({paper.data.year})"
+      lines := pushLine s!"\n📖 {paper.paperId.toString} - {paper.data.title}" lines
+      lines := pushLine s!"   ├─ Authors: {authDisplay} et al. ({paper.data.year})" lines
       if !paper.data.doi.isEmpty then
-        IO.println s!"   ├─ DOI: {paper.data.doi}"
+        lines := pushLine s!"   ├─ DOI: {paper.data.doi}" lines
 
       if paper.equations.isEmpty then
-        IO.println s!"   └─ Equations: [None tracked]"
+        lines := pushLine s!"   └─ Equations: [None tracked]" lines
       else
-        IO.println s!"   └─ Equations:"
+        lines := pushLine s!"   └─ Equations:" lines
         let sortedEqs := paper.equations.qsort fun a b => a.data.eqNum < b.data.eqNum
         let maxEqIdx := sortedEqs.size - 1
         let mut eqIdx := 0
@@ -38,7 +41,7 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
           let branch := if eqIdx == maxEqIdx then "└─" else "├─"
           let eqName := if eq.data.eqNum.isEmpty then "Unknown" else eq.data.eqNum
 
-          IO.println s!"      {branch} {icon} Equation {eqName} ({eq.declName})"
+          lines := pushLine s!"      {branch} {icon} Equation {eqName} ({eq.declName})" lines
           eqIdx := eqIdx + 1
 
   if !globalData.theorems.isEmpty then
@@ -46,8 +49,8 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
     let onlyTheorems := globalData.theorems.filter (fun t => !t.isDef)
 
     if !onlyDefs.isEmpty then
-      IO.println "\n--------------------------------------------------------------------"
-      IO.println "[STANDALONE DEFINITIONS]"
+      lines := pushLine "\n--------------------------------------------------------------------" lines
+      lines := pushLine "[STANDALONE DEFINITIONS]" lines
       let sortedDefs := onlyDefs.qsort fun a b => a.declName.toString < b.declName.toString
 
       let mut complete := 0
@@ -56,7 +59,7 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
         if defn.hasSorry then incomplete := incomplete + 1 else complete := complete + 1
         let icon := if defn.hasSorry then "⚠" else "✔"
 
-        IO.println s!"\n {icon} {defn.desc} ({defn.declName})"
+        lines := pushLine s!"\n {icon} {defn.desc} ({defn.declName})" lines
 
         if !defn.deps.isEmpty then
           let sortedDeps := defn.deps.qsort fun a b => a.paperId < b.paperId
@@ -67,14 +70,14 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
             let eqName := if dep.eqNum.isEmpty then "Unknown" else dep.eqNum
             let depIcon := if dep.isProved then "✔" else "⚠"
             let formalizedStr := if dep.isProved then "Formalized" else "Unformalized"
-            IO.println s!"    {branch} Depends on: {dep.paperId} Eq {eqName} ({depIcon} {formalizedStr})"
+            lines := pushLine s!"    {branch} Depends on: {dep.paperId} Eq {eqName} ({depIcon} {formalizedStr})" lines
             depIdx := depIdx + 1
 
-      IO.println s!"\nTotal Standalone Definitions: {onlyDefs.size}  |  Complete: {complete}  |  Incomplete: {incomplete}"
+      lines := pushLine s!"\nTotal Standalone Definitions: {onlyDefs.size}  |  Complete: {complete}  |  Incomplete: {incomplete}" lines
 
     if !onlyTheorems.isEmpty then
-      IO.println "\n--------------------------------------------------------------------"
-      IO.println "[STANDALONE THEOREMS]"
+      lines := pushLine "\n--------------------------------------------------------------------" lines
+      lines := pushLine "[STANDALONE THEOREMS]" lines
       let mut fullyProved := 0
       let mut incomplete := 0
 
@@ -84,7 +87,7 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
         if thm.hasSorry then incomplete := incomplete + 1 else fullyProved := fullyProved + 1
         let icon := if thm.hasSorry then "⚠" else "✔"
 
-        IO.println s!"\n {icon} {thm.desc} ({thm.declName})"
+        lines := pushLine s!"\n {icon} {thm.desc} ({thm.declName})" lines
 
         if !thm.deps.isEmpty then
           let sortedDeps := thm.deps.qsort fun a b => a.paperId < b.paperId
@@ -95,12 +98,21 @@ def runDashboard (rootModule : Name) (globalData : GlobalData) (_ctx : CliContex
             let eqName := if dep.eqNum.isEmpty then "Unknown" else dep.eqNum
             let depIcon := if dep.isProved then "✔" else "⚠"
             let formalizedStr := if dep.isProved then "Formalized" else "Unformalized"
-            IO.println s!"    {branch} Depends on: {dep.paperId} Eq {eqName} ({depIcon} {formalizedStr})"
+            lines := pushLine s!"    {branch} Depends on: {dep.paperId} Eq {eqName} ({depIcon} {formalizedStr})" lines
             depIdx := depIdx + 1
 
-      IO.println s!"\nTotal Standalone Theorems: {onlyTheorems.size}  |  Fully Proved: {fullyProved}  |  Incomplete: {incomplete}"
+      lines := pushLine s!"\nTotal Standalone Theorems: {onlyTheorems.size}  |  Fully Proved: {fullyProved}  |  Incomplete: {incomplete}" lines
 
-  IO.println "\n====================================================================\n"
+  lines := pushLine "\n====================================================================\n" lines
+  return String.intercalate "\n" lines.toList ++ "\n"
+
+def runDashboard (rootModule : Name) (globalData : GlobalData) (rawCtx : CliContext) : IO UInt32 := do
+  let ctx ← hydrateCliContext rawCtx
+  let out := formatDashboard rootModule globalData ctx
+  if let some outP := ctx.outPath then
+    writeOutputFile outP out
+  else
+    IO.print out
   return 0
 
 end Litlib.Core.CLI

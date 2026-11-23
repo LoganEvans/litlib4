@@ -57,6 +57,14 @@ def printHelp : IO UInt32 := do
   IO.println "                           (e.g. --code-summary=Measurement,litlib_track --glob-mode=all)."
   IO.println "  --theorem[=GLOBS]        Additional declaration/module glob filters."
   IO.println "  --reference[=GLOBS]      Additional paper/equation glob filters."
+  IO.println "  --from-file=PATH         Load theorem/declaration filters from a file"
+  IO.println "                           (e.g. 'papers/motion/selected-theorems.txt' or"
+  IO.println "                           paper directory 'papers/motion'). File and folder"
+  IO.println "                           paths can also be passed inline in filter lists"
+  IO.println "                           (e.g. --code-summary=papers/motion/selected-theorems.txt"
+  IO.println "                           or --code-summary=papers/motion)."
+  IO.println "  --out=PATH               Write generated output directly to PATH instead"
+  IO.println "                           of printing to stdout."
   IO.println ""
   return 0
 
