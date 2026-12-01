@@ -184,15 +184,8 @@ theorem pauli_curvature_nonzero :
 
   have h_4I : (4 : Complex) * I ≠ 0 := by
     intro h
-    have h_im : ((4 : Complex) * I).im = 0 := by rw [h]; rfl
-    have h_im_eval : ((4 : Complex) * I).im = 4 := by
-      have h1 : ((4:Complex) * I).im = (4:Complex).re * I.im + (4:Complex).im * I.re := rfl
-      have h2 : (4:Complex).re = 4 := rfl
-      have h3 : (4:Complex).im = 0 := rfl
-      have h4 : I.im = 1 := rfl
-      have h5 : I.re = 0 := rfl
-      rw [h1, h2, h3, h4, h5]
-      ring
+    have h_im : ((4 : Complex) * I).im = 0 := by rw [h]; simp
+    have h_im_eval : ((4 : Complex) * I).im = 4 := by simp
     rw [h_im_eval] at h_im
     norm_num at h_im
 
