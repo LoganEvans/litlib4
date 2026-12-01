@@ -163,7 +163,8 @@ theorem choDuanCurvatureNonzero :
     intro h
     have hIm : ((4 : Complex) * I).im = 0 := by rw [h]; rfl
     have hImEval : ((4 : Complex) * I).im = 4 := by
-      have h1 : ((4:Complex) * I).im = (4:Complex).re * I.im + (4:Complex).im * I.re := rfl
+      have h1 : ((4:Complex) * I).im = (4:Complex).re * I.im + (4:Complex).im * I.re :=
+        Complex.mul_im _ _
       have h2 : (4:Complex).re = 4 := rfl
       have h3 : (4:Complex).im = 0 := rfl
       have h4 : I.im = 1 := rfl
