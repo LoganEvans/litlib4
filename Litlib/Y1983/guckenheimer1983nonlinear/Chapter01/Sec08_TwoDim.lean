@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1983/guckenheimer1983nonlinear/Chapter01/Sec08_TwoDim.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Litlib.Y1983.guckenheimer1983nonlinear.Chapter01.Sec06_Asymptotic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Litlib.Y1983.guckenheimer1983nonlinear.Chapter01.Sec06_Asymptotic
+
+@[expose] public section
 
 namespace Litlib.Y1983.guckenheimer1983nonlinear
 

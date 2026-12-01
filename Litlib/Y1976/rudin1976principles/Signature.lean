@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1976/rudin1976principles/Signature.lean
 
-import Litlib.Core
-import Litlib.Y1976.rudin1976principles.Chapter09.Sec02_Differentiation
-import Litlib.Y1976.rudin1976principles.Chapter11.LebesgueIntegral
+module
+
+public import Litlib.Core
+public import Litlib.Y1976.rudin1976principles.Chapter09.Sec02_Differentiation
+public import Litlib.Y1976.rudin1976principles.Chapter11.LebesgueIntegral
+
+@[expose] public section
 
 namespace Litlib.Y1976.rudin1976principles
 

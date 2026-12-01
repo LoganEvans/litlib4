@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y2018/baer2018spin/Chapter02/Sec05_Dirac.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2018.baer2018spin
 

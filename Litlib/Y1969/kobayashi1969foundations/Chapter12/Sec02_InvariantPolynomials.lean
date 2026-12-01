@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1969/kobayashi1969foundations/Chapter12/Sec02_InvariantPolynomials.lean
 
-import Litlib.Core
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+
+@[expose] public section
 
 namespace Litlib.Y1969.kobayashi1969foundations
 

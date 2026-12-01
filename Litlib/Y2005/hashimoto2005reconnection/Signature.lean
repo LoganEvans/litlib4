@@ -1,13 +1,17 @@
 -- FILENAME: @litlib4/Litlib/Y2005/hashimoto2005reconnection/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Topology.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2005.hashimoto2005reconnection
 

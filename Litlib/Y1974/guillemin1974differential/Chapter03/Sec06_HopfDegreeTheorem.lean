@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec06_HopfDegreeTheorem.lean
 
-import Mathlib.Data.Fintype.Card
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Connected.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

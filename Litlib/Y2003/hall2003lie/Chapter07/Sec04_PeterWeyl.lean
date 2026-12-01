@@ -1,15 +1,19 @@
 -- FILENAME: @litlib4/Litlib/Y2003/hall2003lie/Chapter07/Sec04_PeterWeyl.lean
 
-import Litlib.Core
-import Litlib.Y2003.hall2003lie.Paper
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Algebra.Module.Submodule.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2003.hall2003lie.Paper
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Algebra.Module.Submodule.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.hall2003lie
 

@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1983/guckenheimer1983nonlinear/Chapter01/Sec04_Maps.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1983.guckenheimer1983nonlinear
 

@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter07/Sec11_StringTheory.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 open BigOperators
 

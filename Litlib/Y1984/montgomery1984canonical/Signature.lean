@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1984/montgomery1984canonical/Signature.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1984.montgomery1984canonical
 

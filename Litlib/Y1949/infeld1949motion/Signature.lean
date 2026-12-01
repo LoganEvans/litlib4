@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1949/infeld1949motion/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1949.infeld1949motion
 

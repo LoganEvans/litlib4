@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1983/guckenheimer1983nonlinear/Chapter01/Sec06_Asymptotic.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1983.guckenheimer1983nonlinear
 

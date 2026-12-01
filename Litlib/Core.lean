@@ -1,6 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Core.lean
 
-import Lean
+module
+
+public meta import Lean
+
+@[expose] public meta section
 
 open Lean Elab Command Meta
 

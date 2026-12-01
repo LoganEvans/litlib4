@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2024/gielen2024unimodular/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 open BigOperators
 

@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter07/Sec02_Connections.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.Module.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Algebra.Module.Basic
+
+@[expose] public section
 
 open BigOperators
 

@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1995/peres1995quantum/Chapter02/Sec04_Consecutive.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 namespace Litlib.Y1995.peres1995quantum
 

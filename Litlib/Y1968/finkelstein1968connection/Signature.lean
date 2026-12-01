@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1968/finkelstein1968connection/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.UnitInterval
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 open scoped BigOperators Topology
 

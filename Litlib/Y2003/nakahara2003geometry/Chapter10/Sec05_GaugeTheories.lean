@@ -1,14 +1,18 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter10/Sec05_GaugeTheories.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.UnitInterval
-import Mathlib.MeasureTheory.Measure.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 open BigOperators
 

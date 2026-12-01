@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1981/goldstone1981fractional/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 open Finset
 

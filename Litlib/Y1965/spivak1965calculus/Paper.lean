@@ -1,6 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Y1965/spivak1965calculus/Paper.lean
 
-import Litlib.Core
+module
+
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1965.spivak1965calculus
 

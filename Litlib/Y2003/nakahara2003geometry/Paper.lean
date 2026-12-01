@@ -1,6 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Paper.lean
 
-import Litlib.Core
+module
+
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

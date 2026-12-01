@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1938/einstein1938gravitational/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1938.einstein1938gravitational
 

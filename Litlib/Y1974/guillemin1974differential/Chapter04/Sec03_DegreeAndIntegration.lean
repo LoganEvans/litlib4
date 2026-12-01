@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter04/Sec03_DegreeAndIntegration.lean
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Connected.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter09/Sec03_VectorBundles.lean
 
-import Litlib.Core
-import Litlib.Y2003.nakahara2003geometry.Paper
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2003.nakahara2003geometry.Paper
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

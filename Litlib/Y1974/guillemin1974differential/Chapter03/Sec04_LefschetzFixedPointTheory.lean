@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec04_LefschetzFixedPointTheory.lean
 
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Connected.Basic
-import Litlib.Core
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

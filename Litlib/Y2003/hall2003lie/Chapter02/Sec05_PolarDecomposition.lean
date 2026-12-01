@@ -1,14 +1,18 @@
 -- FILENAME: @litlib4/Litlib/Y2003/hall2003lie/Chapter02/Sec05_PolarDecomposition.lean
 
-import Litlib.Core
-import Litlib.Y2003.hall2003lie.Paper
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2003.hall2003lie.Paper
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.hall2003lie
 

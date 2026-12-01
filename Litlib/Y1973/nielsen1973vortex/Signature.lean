@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1973/nielsen1973vortex/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Filter.Basic
+
+@[expose] public section
 
 open Filter Topology
 

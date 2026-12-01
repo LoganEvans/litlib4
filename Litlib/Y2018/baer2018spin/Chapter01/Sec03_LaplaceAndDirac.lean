@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y2018/baer2018spin/Chapter01/Sec03_LaplaceAndDirac.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Module.Pi
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Module.Pi
+
+@[expose] public section
 
 namespace Litlib.Y2018.baer2018spin
 

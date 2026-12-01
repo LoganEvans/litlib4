@@ -1,14 +1,18 @@
 -- FILENAME: @litlib4/Litlib/Math/Dirac.lean
 
-import Litlib.Core
-import Litlib.Math.SU2
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Block
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Math.SU2
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 open Complex Matrix BigOperators Litlib.Math.SU2
 

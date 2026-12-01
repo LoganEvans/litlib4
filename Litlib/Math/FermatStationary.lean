@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Math/FermatStationary.lean
 
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Data.Matrix.Basic
 
 set_option linter.unusedVariables false
+
+@[expose] public section
 
 namespace Litlib.Math.CalculusOfVariations
 

@@ -1,13 +1,17 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec03_OrientedIntersectionNumber.lean
 
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

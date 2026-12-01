@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1989/arnold1989mathematical/Chapter03/Sec16_Liouville.lean
 
-import Litlib.Core
-import Litlib.Y1989.arnold1989mathematical.Paper
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y1989.arnold1989mathematical.Paper
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 open scoped BigOperators
 

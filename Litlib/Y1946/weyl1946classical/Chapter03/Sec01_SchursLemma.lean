@@ -1,7 +1,11 @@
 -- FILENAME: @litlib4/Litlib/Y1946/weyl1946classical/Chapter03/Sec01_SchursLemma.lean
 
-import Mathlib.RingTheory.SimpleModule.Basic
-import Litlib.Core
+module
+
+public import Mathlib.RingTheory.SimpleModule.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1946.weyl1946classical
 

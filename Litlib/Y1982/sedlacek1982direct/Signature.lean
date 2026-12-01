@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1982/sedlacek1982direct/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Analysis.Normed.Group.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+
+@[expose] public section
 
 open Filter Topology
 

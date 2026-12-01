@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter07/Sec09_HodgeTheory.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

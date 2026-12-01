@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1982/uhlenbeck1982connections/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 open Filter Topology
 

@@ -1,14 +1,18 @@
 -- FILENAME: @litlib4/Litlib/Y1982/manton1982remark/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 namespace Litlib.Y1982.manton1982remark
 

@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1978/atiyah1978construction/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 universe u v
 

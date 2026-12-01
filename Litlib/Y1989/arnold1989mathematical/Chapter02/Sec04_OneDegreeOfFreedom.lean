@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1989/arnold1989mathematical/Chapter02/Sec04_OneDegreeOfFreedom.lean
 
-import Litlib.Core
-import Litlib.Y1989.arnold1989mathematical.Paper
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y1989.arnold1989mathematical.Paper
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1989.arnold1989mathematical
 

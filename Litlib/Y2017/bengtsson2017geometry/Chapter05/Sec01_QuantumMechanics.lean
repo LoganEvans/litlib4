@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2017/bengtsson2017geometry/Chapter05/Sec01_QuantumMechanics.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Litlib.Y2017.bengtsson2017geometry.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Litlib.Y2017.bengtsson2017geometry.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2017.bengtsson2017geometry
 

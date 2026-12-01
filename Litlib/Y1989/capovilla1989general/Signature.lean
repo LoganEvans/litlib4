@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1989/capovilla1989general/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 open BigOperators
 

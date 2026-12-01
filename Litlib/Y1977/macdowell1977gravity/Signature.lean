@@ -1,13 +1,17 @@
 -- FILENAME: Litlib/Y1977/macdowell1977gravity/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Fin.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 set_option autoImplicit false
+
+@[expose] public section
 
 open BigOperators
 

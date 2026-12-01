@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1987/manton1987geometry/Signature.lean
 
-import Litlib.Core
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 open Finset
 

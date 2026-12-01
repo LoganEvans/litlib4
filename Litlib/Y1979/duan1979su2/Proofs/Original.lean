@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1979/duan1979su2/Proofs/Original.lean
 
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 open Matrix Complex BigOperators
 

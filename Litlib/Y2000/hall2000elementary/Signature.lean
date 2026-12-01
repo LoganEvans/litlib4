@@ -1,16 +1,20 @@
 -- FILENAME: @litlib4/Litlib/Y2000/hall2000elementary/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Analysis.Matrix.Normed
+
+@[expose] public section
 
 open Filter Topology BigOperators
 

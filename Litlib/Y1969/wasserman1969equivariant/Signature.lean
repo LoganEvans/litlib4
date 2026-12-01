@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1969/wasserman1969equivariant/Signature.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Group.Action.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 Litlib.paper "wasserman1969equivariant"
   type "article"

@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y2017/bengtsson2017geometry/Chapter03/Sec01_Spheres.lean
 
-import Litlib.Core
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Litlib.Y2017.bengtsson2017geometry.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Litlib.Y2017.bengtsson2017geometry.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2017.bengtsson2017geometry
 

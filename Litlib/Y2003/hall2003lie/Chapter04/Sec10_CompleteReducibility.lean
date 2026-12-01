@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2003/hall2003lie/Chapter04/Sec10_CompleteReducibility.lean
 
-import Litlib.Core
-import Litlib.Y2003.hall2003lie.Paper
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2003.hall2003lie.Paper
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.Topology.Algebra.Group.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.hall2003lie
 

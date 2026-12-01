@@ -1,7 +1,11 @@
 -- FILENAME: @litlib4/Litlib/Y1976/hehl1976general/Signature.lean
 
-import Litlib.Core
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1976.hehl1976general
 

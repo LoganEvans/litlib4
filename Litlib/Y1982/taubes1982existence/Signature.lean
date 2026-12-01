@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1982/taubes1982existence/Signature.lean
 
-import Litlib.Core
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 open Filter Topology
 

@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter07/Sec08_NonCoordinateBases.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 open BigOperators
 

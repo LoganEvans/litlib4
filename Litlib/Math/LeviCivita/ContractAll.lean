@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Math/LeviCivita/ContractAll.lean
 
-import Litlib.Math.LeviCivita.Basic
-import Litlib.Math.Matrix4
+module
+
+public import Litlib.Math.LeviCivita.Basic
+public import Litlib.Math.Matrix4
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedSimpArgs false
+
+@[expose] public section
 
 namespace Litlib.Math.LeviCivita
 

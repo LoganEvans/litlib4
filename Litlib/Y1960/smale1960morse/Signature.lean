@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1960/smale1960morse/Signature.lean
 
-import Litlib.Core
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Range
-import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Topology.Defs.Filter
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Range
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Topology.Defs.Filter
+
+@[expose] public section
 
 open Finset
 

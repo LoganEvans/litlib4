@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1973/nielsen1973vortex/Proofs/BasicCalculus.lean
 
-import Litlib.Y1973.nielsen1973vortex.Signature
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Litlib.Y1973.nielsen1973vortex.Signature
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
 
 namespace Litlib.Y1973.nielsen1973vortex.Proofs
 

@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter10/Sec01_PrincipalBundles.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Order.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Algebra.Group.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Order.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Algebra.Group.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

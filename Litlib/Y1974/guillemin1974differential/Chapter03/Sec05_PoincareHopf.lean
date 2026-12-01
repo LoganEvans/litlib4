@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec05_PoincareHopf.lean
 
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Litlib.Core
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Determinant
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

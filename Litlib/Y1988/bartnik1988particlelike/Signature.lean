@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1988/bartnik1988particlelike/Signature.lean
 
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 open BigOperators
 

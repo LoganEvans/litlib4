@@ -1,15 +1,19 @@
 -- FILENAME: @litlib4/Litlib/Math/EpsilonDeterminant.lean
 
-import Litlib.Math.Matrix4
-import Litlib.Math.LeviCivita
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Litlib.Math.Matrix4
+public import Litlib.Math.LeviCivita
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false
+
+@[expose] public section
 
 open Complex Matrix BigOperators
 open Litlib.Math.LeviCivita

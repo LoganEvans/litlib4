@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1984/atiyah1984moment/Signature.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 open Finset
 

@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y2017/bengtsson2017geometry/Chapter15/Sec02_ProductMeasures.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Litlib.Y2017.bengtsson2017geometry.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Litlib.Y2017.bengtsson2017geometry.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2017.bengtsson2017geometry
 

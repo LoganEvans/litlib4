@@ -1,21 +1,25 @@
 -- FILENAME: @litlib4/Litlib/Math/MatrixCalculus.lean
 
-import Mathlib.Algebra.Lie.Classical
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import Mathlib.Algebra.Lie.Classical
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Matrix.Normed
 
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+
+@[expose] public section
 
 namespace Litlib.Math.MatrixCalculus
 

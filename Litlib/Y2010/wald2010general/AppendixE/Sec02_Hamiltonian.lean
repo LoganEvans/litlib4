@@ -1,9 +1,13 @@
 -- FILENAME: Litlib/Y2010/wald2010general/AppendixE/Sec02_Hamiltonian.lean
 
-import Litlib.Core
-import Litlib.Y2010.wald2010general.Paper
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2010.wald2010general.Paper
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2010.wald2010general
 

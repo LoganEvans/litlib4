@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2003/hall2003lie/AppendixC/Sec04_HaarMeasure.lean
 
-import Litlib.Core
-import Litlib.Y2003.hall2003lie.Paper
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2003.hall2003lie.Paper
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.hall2003lie
 

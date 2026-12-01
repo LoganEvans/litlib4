@@ -1,8 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Math/Matrix4.lean
 
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.Ring
 
 /-!
 # 4x4 Matrix Determinant Expansion
@@ -14,6 +16,8 @@ definition often causes the kernel to time out.
 This file provides `expand_det_4`, an explicit, flattened algebraic
 Laplace expansion for 4x4 matrices over any commutative ring.
 -/
+
+@[expose] public section
 
 namespace Litlib.Math.Matrix4
 

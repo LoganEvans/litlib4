@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1976/rudin1976principles/Chapter11/LebesgueIntegral.lean
 
-import Litlib.Core
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1976.rudin1976principles
 

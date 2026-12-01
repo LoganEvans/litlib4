@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y2001/bali2001qcd/Proofs/FiniteAlgebra.lean
 
-import Litlib.Y2001.bali2001qcd.Signature
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Litlib.Y2001.bali2001qcd.Signature
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace Litlib.Y2001.bali2001qcd.Proofs
 

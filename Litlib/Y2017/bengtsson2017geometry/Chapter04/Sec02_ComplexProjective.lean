@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y2017/bengtsson2017geometry/Chapter04/Sec02_ComplexProjective.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Litlib.Y2017.bengtsson2017geometry.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Litlib.Y2017.bengtsson2017geometry.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2017.bengtsson2017geometry
 

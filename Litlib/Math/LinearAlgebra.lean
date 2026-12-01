@@ -1,16 +1,20 @@
 -- FILENAME: @litlib4/Litlib/Math/LinearAlgebra.lean
 
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Matrix FiniteDimensional
 

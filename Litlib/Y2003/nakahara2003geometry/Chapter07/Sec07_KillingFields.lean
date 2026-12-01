@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter07/Sec07_KillingFields.lean
 
-import Litlib.Core
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Module.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Module.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

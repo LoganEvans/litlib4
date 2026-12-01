@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Math/LeviCivita/Basic.lean
 
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 set_option linter.unusedSimpArgs false
+
+@[expose] public section
 
 namespace Litlib.Math.LeviCivita
 

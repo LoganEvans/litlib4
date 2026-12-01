@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y2013/lee2013introduction/Chapter15/Sec03_RiemannianVolumeForm.lean
 
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Litlib.Core
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y2012.lee2013introduction
 

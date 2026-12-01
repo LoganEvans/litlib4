@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1979/duan1979su2/Signature.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Module.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Module.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1979.duan1979su2
 

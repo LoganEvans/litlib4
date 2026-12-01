@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter11/Sec01_InvariantPolynomials.lean
 
-import Litlib.Core
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.Algebra.Algebra.Pi
+module
+
+public import Litlib.Core
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.Algebra.Pi
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

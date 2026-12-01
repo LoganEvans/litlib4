@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec02_Orientation.lean
 
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.Logic.Equiv.Basic
-import Litlib.Core
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Logic.Equiv.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

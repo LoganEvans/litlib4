@@ -1,6 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Y1946/weyl1946classical/Paper.lean
 
-import Litlib.Core
+module
+
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1946.weyl1946classical
 

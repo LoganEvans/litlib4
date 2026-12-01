@@ -1,7 +1,11 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter06/Sec08_Stokes.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

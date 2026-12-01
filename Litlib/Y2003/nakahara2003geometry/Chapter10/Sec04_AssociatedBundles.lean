@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y2003/nakahara2003geometry/Chapter10/Sec04_AssociatedBundles.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Algebra.Group.Defs
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Algebra.Group.Defs
+
+@[expose] public section
 
 namespace Litlib.Y2003.nakahara2003geometry
 

@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y1965/spivak1965calculus/Chapter02/Calculus.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 namespace Litlib.Y1965.spivak1965calculus
 

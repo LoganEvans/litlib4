@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1976/rudin1976principles/Proofs/FrechetToScalar.lean
 
-import Litlib.Y1976.rudin1976principles.Signature
-import Mathlib.Analysis.Calculus.FDeriv.Linear
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
+module
+
+public import Litlib.Y1976.rudin1976principles.Signature
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+
+@[expose] public section
 
 namespace Litlib.Y1976.rudin1976principles.Proofs
 

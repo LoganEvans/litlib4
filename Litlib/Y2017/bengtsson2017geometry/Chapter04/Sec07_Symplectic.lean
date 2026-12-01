@@ -1,12 +1,16 @@
 -- FILENAME: @litlib4/Litlib/Y2017/bengtsson2017geometry/Chapter04/Sec07_Symplectic.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.MeasureTheory.Measure.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Litlib.Y2017.bengtsson2017geometry.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Litlib.Y2017.bengtsson2017geometry.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2017.bengtsson2017geometry
 

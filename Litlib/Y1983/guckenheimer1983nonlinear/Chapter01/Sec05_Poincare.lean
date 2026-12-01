@@ -1,7 +1,11 @@
 -- FILENAME: @litlib4/Litlib/Y1983/guckenheimer1983nonlinear/Chapter01/Sec05_Poincare.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1983.guckenheimer1983nonlinear
 

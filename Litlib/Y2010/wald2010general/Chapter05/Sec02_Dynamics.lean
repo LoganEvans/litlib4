@@ -1,10 +1,14 @@
 -- FILENAME: Litlib/Y2010/wald2010general/Chapter05/Sec02_Dynamics.lean
 
-import Litlib.Core
-import Litlib.Y2010.wald2010general.Paper
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Litlib.Core
+public import Litlib.Y2010.wald2010general.Paper
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 namespace Litlib.Y2010.wald2010general
 

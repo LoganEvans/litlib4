@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2011/sakurai2011modern/Chapter01/Sec03_BaseKetsAndMatrixRepresentations.lean
 
-import Litlib.Core
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Litlib.Y2011.sakurai2011modern.Paper
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Litlib.Y2011.sakurai2011modern.Paper
+
+@[expose] public section
 
 namespace Litlib.Y2011.sakurai2011modern
 

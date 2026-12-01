@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1965/spivak1965calculus/Chapter05/Sec5_TheClassicalTheorems.lean
 
-import Litlib.Core
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1965.spivak1965calculus
 

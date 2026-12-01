@@ -1,17 +1,21 @@
 -- FILENAME: @litlib4/Litlib/Y1975/belavin1975pseudoparticle/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Litlib.Y2003.nakahara2003geometry.Chapter10.Sec05_GaugeTheories
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Litlib.Y2003.nakahara2003geometry.Chapter10.Sec05_GaugeTheories
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 namespace Litlib.Y1975.belavin1975pseudoparticle
 

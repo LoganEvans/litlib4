@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1983/witten1983current/Signature.lean
 
-import Litlib.Core
-import Mathlib.Topology.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import Litlib.Core
+public import Mathlib.Topology.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+
+@[expose] public section
 
 namespace Litlib.Y1983.witten1983current
 

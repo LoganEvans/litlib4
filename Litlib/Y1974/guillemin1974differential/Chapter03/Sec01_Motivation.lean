@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1974/guillemin1974differential/Chapter03/Sec01_Motivation.lean
 
-import Mathlib.Data.Set.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Basic.Real.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Basic.Real.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1974.guillemin1974differential
 

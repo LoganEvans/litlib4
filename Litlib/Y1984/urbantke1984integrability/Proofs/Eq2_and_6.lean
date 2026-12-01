@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1984/urbantke1984integrability/Proofs/Eq2_and_6.lean
 
-import Litlib.Y1984.urbantke1984integrability.Signature
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Litlib.Y1984.urbantke1984integrability.Signature
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace Litlib.Y1984.urbantke1984integrability
 

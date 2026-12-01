@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1984/derham1984differentiable/Chapter03/Sec08_Currents.lean
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Litlib.Core
-import Litlib.Y1984.derham1984differentiable.Paper
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Litlib.Core
+public import Litlib.Y1984.derham1984differentiable.Paper
+
+@[expose] public section
 
 namespace Litlib.Y1984.derham1984differentiable.Chapter03
 

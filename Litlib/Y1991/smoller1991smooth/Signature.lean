@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1991/smoller1991smooth/Signature.lean
 
-import Litlib.Core
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Order.Filter.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Order.Filter.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1991.smoller1991smooth
 

@@ -1,6 +1,10 @@
 -- FILENAME: @litlib4/Litlib/Y2018/baer2018spin/Paper.lean
 
-import Litlib.Core
+module
+
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y2018.baer2018spin
 

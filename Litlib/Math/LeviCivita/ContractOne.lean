@@ -1,7 +1,11 @@
 -- FILENAME: @litlib4/Litlib/Math/LeviCivita/ContractOne.lean
 
-import Litlib.Math.LeviCivita.Basic
-import Mathlib.Basic.Complex.Basic
+module
+
+public import Litlib.Math.LeviCivita.Basic
+public import Mathlib.Basic.Complex.Basic
+
+@[expose] public section
 
 namespace Litlib.Math.LeviCivita
 

@@ -1,10 +1,14 @@
 -- FILENAME: @litlib4/Litlib/Y1995/peres1995quantum/Chapter07/Sec01_Nonlocality.lean
 
-import Litlib.Core
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Litlib.Core
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 namespace Litlib.Y1995.peres1995quantum
 

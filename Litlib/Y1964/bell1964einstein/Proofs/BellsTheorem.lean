@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y1964/bell1964einstein/Proofs/BellsTheorem.lean
 
-import Litlib.Y1964.bell1964einstein.Signature
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Litlib.Y1964.bell1964einstein.Signature
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 set_option autoImplicit false
+
+@[expose] public section
 
 open MeasureTheory
 open scoped InnerProductSpace

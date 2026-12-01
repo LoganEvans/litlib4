@@ -1,9 +1,13 @@
 -- FILENAME: @litlib4/Litlib/Y2013/lee2013introduction/Chapter16/Sec07_Problems.lean
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y2012.lee2013introduction
 

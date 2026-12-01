@@ -1,8 +1,12 @@
 -- FILENAME: @litlib4/Litlib/Y1946/weyl1946classical/Chapter08/Sec07_RelativeInvariantGL4.lean
 
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Litlib.Core
+
+@[expose] public section
 
 open Matrix BigOperators
 

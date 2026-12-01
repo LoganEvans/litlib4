@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y1987/crnkovic1987covariant/Signature.lean
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Litlib.Core
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Litlib.Core
+
+@[expose] public section
 
 namespace Litlib.Y1987.crnkovic1987covariant
 

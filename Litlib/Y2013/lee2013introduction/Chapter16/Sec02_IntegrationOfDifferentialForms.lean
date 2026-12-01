@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Y2013/lee2013introduction/Chapter16/Sec02_IntegrationOfDifferentialForms.lean
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Litlib.Core
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Litlib.Core
 
 set_option linter.unusedVariables false
+
+@[expose] public section
 
 namespace Litlib.Y2012.lee2013introduction
 

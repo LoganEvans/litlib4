@@ -1,11 +1,15 @@
 -- FILENAME: @litlib4/Litlib/Math/Leverrier.lean
 
-import Litlib.Math.Matrix4
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.Ring
+module
+
+public import Litlib.Math.Matrix4
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.Ring
 
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+
+@[expose] public section
 
 open Matrix BigOperators
 
