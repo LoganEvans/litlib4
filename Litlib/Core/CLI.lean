@@ -323,6 +323,7 @@ def runCli (rootModule : Name) (args : List String) : IO UInt32 := do
     IO.println s!"No compiled modules found for {rootModule}. Did you run 'lake build'?"
     return 1
 
+  unsafe Lean.enableInitializersExecution
   let env ← Lean.importModules (modules.map (fun m => { module := m, importAll := true })) {} (loadExts := true)
   let (globalData, _) ← (extractAllTheorems env ctx).toIO { fileName := "<litlib>", fileMap := default } { env := env }
 

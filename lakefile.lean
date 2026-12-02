@@ -18,3 +18,4 @@ lean_lib «Litlib» where
 @[default_target]
 lean_exe "litlib_report" where
   root := `litlib_report
+  supportInterpreter := true
