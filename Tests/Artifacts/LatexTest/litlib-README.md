@@ -10,7 +10,7 @@ In your LaTeX preamble, include the `litlib` package:
 ```latex
 \usepackage{litlib}
 ```
-*(Note: `litlib.sty` automatically loads `minted`, `hyperref`, and `xcolor`.)*
+*(Note: `litlib.sty` automatically loads `xr-hyper`, `hyperref`, `pdfcomment`, `minted`, and `xcolor`.)*
 
 ## 2. Bibliography
 
@@ -52,4 +52,11 @@ Inside your text, you can cite any formally verified equation or theorem by pass
 ```latex
 We define the Spacetime Point \leanref{Litlib.Y2024.Author.SpacetimePoint} as...
 ```
-This will automatically generate a clickable `[L?]` annotation in the PDF that links directly to the code summary, and logs it in the Formal Verification Index.
+This will automatically generate a clickable `[L?]` annotation in the PDF that links directly to the code summary (or Formal Verification Index), and logs it in the Formal Verification Index.
+
+## 5. Split Main Paper + Supplemental Material PDFs
+
+When compiling a short main paper (e.g., *Physical Review Letters*) alongside a separate Supplemental Material PDF in the same directory:
+1. In `paper.tex` (after `\usepackage{litlib}`), declare `\leansupplement{paper-supplement}`.
+2. In `paper-supplement.tex` (after `\usepackage{litlib}`), declare `\leansupplementof{paper}` and include `\printleanrefs` and `\input{litlib-code-summary.tex}`.
+3. Build `paper` (to emit `paper.leanrefs`), then `paper-supplement` (to emit `paper-supplement.pdf` and `paper-supplement.aux`), then re-run `paper` so every `[L#]` in `paper.pdf` jumps directly to the corresponding Lean declaration in `paper-supplement.pdf`.

@@ -63,6 +63,13 @@ def main : IO UInt32 := do
     IO.println "[FAIL] litlib-code-summary.tex missing LaTeX phantomsection labels."
     return 1
 
+  let styContent ← IO.FS.readFile styFile
+  if !stringContains styContent "\\RequirePackage{xr-hyper}" ||
+     !stringContains styContent "\\newcommand{\\leansupplement}" ||
+     !stringContains styContent "\\newcommand{\\leansupplementof}" then
+    IO.println "[FAIL] litlib.sty missing cross-document supplement hyperlinking macros."
+    return 1
+
   IO.println "Success: LaTeX artifact tests passed."
   return 0
 

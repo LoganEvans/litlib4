@@ -46,7 +46,8 @@ def main : IO UInt32 := do
     "% LaTeX style comment\n" ++
     "\\relax\n" ++
     "\\noindent\\textbf{[L1]}\\quad\\leanindexentry{CGD.Particles.SpinStatistics}\n" ++
-    "\\noindent\\textbf{[L2]}\\quad\\hyperref[lean:X]{\\texttt{\\detokenize{CGD.Spacetime.Urbantke}}}\n" ++
+    "\\leanrefrecord{2}\\leanindexentry{CGD.Foundations.bracket_embed}\n" ++
+    "\\noindent\\textbf{[L3]}\\quad\\hyperref[lean:X]{\\texttt{\\detokenize{CGD.Spacetime.Urbantke}}}\n" ++
     "CGD.Axioms.Universe\n"
 
   IO.FS.writeFile sampleFile content
@@ -56,6 +57,7 @@ def main : IO UInt32 := do
     "CGD.Axioms.Universe",
     "CGD.Axioms.PhysicalUniverse",
     "CGD.Particles.SpinStatistics",
+    "CGD.Foundations.bracket_embed",
     "CGD.Spacetime.Urbantke"
   ]
 

@@ -15,16 +15,16 @@ class §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.Eq3_2_Curvature
 /-- Standalone theorem consuming literature equations -/
 @[litlib_track "Emergent Spacetime Metric Soundness"]
 theorem §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.mockMetricSoundness}§Tests.Fixtures.LiteratureMock.mockMetricSoundness (dim : Nat) (g : Fin dim → Fin dim → Nat)
-    [_hMetric : §\hyperref[lean:Tests.Fixtures.LiteratureMock.Eq3_1_EmergentMetric]{\detokenize{Eq3_1_EmergentMetric}}§ dim g]
-    [hCurv : §\hyperref[lean:Tests.Fixtures.LiteratureMock.Eq3_2_CurvatureContraction]{\detokenize{Eq3_2_CurvatureContraction}}§ dim g] :
+    [_hMetric : §\leanlink{Tests.Fixtures.LiteratureMock.Eq3_1_EmergentMetric}{Eq3_1_EmergentMetric}§ dim g]
+    [hCurv : §\leanlink{Tests.Fixtures.LiteratureMock.Eq3_2_CurvatureContraction}{Eq3_2_CurvatureContraction}§ dim g] :
     ∀ i, g i i ≥ 0
 
 /-- Concrete proved instance of Equation 3.1 -/
-instance §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.provedEq3_1}§Tests.Fixtures.LiteratureMock.provedEq3_1 : §\hyperref[lean:Tests.Fixtures.LiteratureMock.Eq3_1_EmergentMetric]{\detokenize{Eq3_1_EmergentMetric}}§ 2 (fun _ _ => 1) where
+instance §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.provedEq3_1}§Tests.Fixtures.LiteratureMock.provedEq3_1 : §\leanlink{Tests.Fixtures.LiteratureMock.Eq3_1_EmergentMetric}{Eq3_1_EmergentMetric}§ 2 (fun _ _ => 1) where
   metric_symm _ _
 
 /-- Concrete proved instance of Equation 3.2 -/
-instance §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.provedEq3_2}§Tests.Fixtures.LiteratureMock.provedEq3_2 : §\hyperref[lean:Tests.Fixtures.LiteratureMock.Eq3_2_CurvatureContraction]{\detokenize{Eq3_2_CurvatureContraction}}§ 2 (fun _ _ => 1) where
+instance §\phantomsection\label{lean:Tests.Fixtures.LiteratureMock.provedEq3_2}§Tests.Fixtures.LiteratureMock.provedEq3_2 : §\leanlink{Tests.Fixtures.LiteratureMock.Eq3_2_CurvatureContraction}{Eq3_2_CurvatureContraction}§ 2 (fun _ _ => 1) where
   contract_pos _
 
 end Tests.Fixtures
